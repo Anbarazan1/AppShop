@@ -1,0 +1,79 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+
+.home {
+    font-family: $font-family-base;
+}
+
+.hero {
+    height: 100vh;
+    background: url($hero-bg) center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: $color-light;
+    position: relative;
+    z-index: 0;
+    padding: $spacing-lg;
+    @include transition(all 0.3s ease);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.15); // reduced from 0.35 to 0.15
+        z-index: 0;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(0.8px); // subtle blur (~10% of full blur)
+        z-index: -1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        padding: 0 $spacing-md;
+
+        h1 {
+            font-size: $font-size-xxxl;
+            font-weight: 800;
+            margin-bottom: $spacing-sm;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        p {
+            font-size: $font-size-lg;
+            font-weight: 300;
+            margin-bottom: $spacing-lg;
+            color: $color-light;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .shop-btn {
+            background: $color-light;
+            color: $color-text;
+            font-weight: 600;
+            text-decoration: none;
+            padding: $spacing-sm $spacing-xl;
+            border-radius: $radius-pill;
+            font-size: $font-size-base;
+            box-shadow: $shadow-md;
+            @include transition(background 0.3s ease, color 0.3s ease, transform 0.3s ease);
+
+            &:hover {
+                background: $color-primary;
+                color: $color-light;
+                transform: scale(1.05);
+            }
+        }
+    }
+}

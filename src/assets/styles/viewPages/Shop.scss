@@ -1,0 +1,227 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.shop {
+    padding: $spacing-xl;
+    text-align: center;
+    background: linear-gradient(135deg, #fdfbfb, #ebedee); // dreamy background
+    position: relative;
+    overflow: hidden;
+
+    // Soft animated background particles (anime feel)
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, rgba(255, 182, 193, 0.15) 20%, transparent 70%),
+            radial-gradient(circle, rgba(173, 216, 230, 0.15) 20%, transparent 70%);
+        background-size: 400px 400px;
+        animation: floatBg 20s linear infinite alternate;
+        z-index: 0;
+    }
+
+    h1 {
+        font-size: $font-size-xxl;
+        font-weight: 800;
+        margin-bottom: $spacing-xl;
+        color: $color-primary;
+        text-shadow: 2px 2px 8px rgba(255, 100, 150, 0.3);
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+
+        // Soft anime entrance
+        animation: fadeInDown 1s ease-out;
+    }
+
+    .filter-bar {
+        margin-bottom: $spacing-xl;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+
+        select {
+            padding: 0.6rem 1.2rem;
+            border-radius: $radius-lg;
+            border: 2px solid transparent;
+            font-size: $font-size-base;
+            background: linear-gradient(135deg, #fff, #f9f9f9);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            @include transition(all 0.3s ease);
+
+            &:hover {
+                border-color: $color-secondary;
+                box-shadow: 0 6px 15px rgba(255, 100, 150, 0.3);
+            }
+
+            &:focus {
+                outline: none;
+                border-color: $color-primary;
+                box-shadow: 0 0 12px rgba(173, 216, 230, 0.6);
+            }
+        }
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: $spacing-xl;
+        padding: 0 $spacing-md;
+        justify-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .product-card {
+        background: linear-gradient(145deg, #ffffff, #f1f1f1);
+        padding: $spacing-lg;
+        border-radius: $radius-xl;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 280px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        @include transition(transform 0.3s ease, box-shadow 0.3s ease);
+
+        // glowing border anime style
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(90deg, #ff6bcb, #9b5de5, #4facfe, #43e97b);
+            background-size: 300% 300%;
+            animation: glowBorder 6s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        &:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(155, 93, 229, 0.4);
+        }
+
+        img {
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            border-radius: $radius-lg;
+            object-fit: cover;
+            margin-bottom: $spacing-md;
+            @include transition(transform 0.3s ease);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+
+            &:hover {
+                transform: scale(1.1) rotate(-2deg);
+            }
+        }
+
+        h3 {
+            font-size: $font-size-md;
+            font-weight: 700;
+            margin-bottom: $spacing-sm;
+            color: $color-secondary;
+            text-align: center;
+        }
+
+        .price {
+            font-size: $font-size-base;
+            font-weight: 600;
+            color: $color-primary;
+            margin-bottom: $spacing-sm;
+            text-shadow: 0 2px 6px rgba(255, 100, 150, 0.2);
+        }
+
+        .view-btn {
+            margin-top: auto;
+            background: linear-gradient(135deg, #ff6bcb, #9b5de5);
+            color: $color-light;
+            padding: $spacing-sm $spacing-md;
+            border-radius: $radius-md;
+            font-size: $font-size-sm;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(155, 93, 229, 0.4);
+            position: relative;
+            overflow: hidden;
+            @include transition(all 0.3s ease);
+
+            &:hover {
+                background: linear-gradient(135deg, #4facfe, #43e97b);
+                box-shadow: 0 6px 18px rgba(67, 233, 123, 0.4);
+                transform: translateY(-2px);
+            }
+        }
+    }
+}
+
+// 📱 Responsive Tweaks
+@include respond-to("tablet") {
+    .shop {
+        padding: $spacing-md;
+
+        h1 {
+            font-size: $font-size-xl;
+        }
+
+        .products-grid {
+            gap: $spacing-lg;
+        }
+
+        .product-card {
+            padding: $spacing-md;
+
+            img {
+                max-width: 200px;
+            }
+        }
+    }
+}
+
+// ✨ Keyframes for anime-style animation
+@keyframes glowBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes floatBg {
+    0% {
+        background-position: 0 0, 100px 200px;
+    }
+
+    100% {
+        background-position: 200px -100px, -100px 300px;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

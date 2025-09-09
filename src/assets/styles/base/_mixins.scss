@@ -1,0 +1,115 @@
+@use './variables' as *;
+
+// 🔁 Fade In/Out Animation
+@mixin fade-in-out($duration: 3s) {
+    animation: fadeInOut $duration ease forwards;
+
+    @keyframes fadeInOut {
+        0% {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        10% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        90% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+    }
+}
+
+// 🎯 Button Style
+@mixin button($bg, $bg-hover, $color: #fff) {
+    background: $bg;
+    color: $color;
+    padding: 0.9rem 1.6rem;
+    border: none;
+    border-radius: $radius-sm;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background $transition-med, transform 0.1s;
+
+    &:hover {
+        background: $bg-hover;
+        transform: translateY(-2px);
+    }
+}
+
+// 📱 Responsive Breakpoints
+@mixin respond-to($breakpoint) {
+    @if $breakpoint =="tablet" {
+        @media (max-width: 768px) {
+            @content;
+        }
+    }
+
+    @else if $breakpoint =="mobile" {
+        @media (max-width: 480px) {
+            @content;
+        }
+    }
+}
+
+// 📱 Mobile Shortcut
+@mixin mobile {
+    @media (max-width: 600px) {
+        @content;
+    }
+}
+
+// ⚡ Transition Utility
+@mixin transition($args...) {
+    transition: $args;
+}
+
+// 🎯 Flex Center Utility
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// 🕶 Box Shadow Utility
+@mixin box-shadow($shadow) {
+    box-shadow: $shadow;
+}
+
+// 📦 Flex Column Utility
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// 📝 Input Style
+@mixin input-style {
+    padding: 0.8rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: $radius-sm;
+    font-size: 1rem;
+    background-color: #f9fafb;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        outline: none;
+    }
+}
+
+// 📦 Card Style
+@mixin card($padding: 1.5rem, $radius: $radius-lg, $shadow: $shadow-sm) {
+    padding: $padding;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background-color: $color-bg;
+    box-shadow: $shadow;
+}
